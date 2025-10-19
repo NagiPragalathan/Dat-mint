@@ -1,10 +1,10 @@
-# Build_chill_w1 — mint.py
 
-This README documents how to run `mint.py` (the DAT mint + proof request flow) and shows an example run (success). It also explains required environment variables and troubleshooting tips.
+
+This README documents how to run `Dat.py` (the DAT mint + proof request flow) and shows an example run (success). It also explains required environment variables and troubleshooting tips.
 
 ## What this script does
 
-`mint.py` performs the following steps:
+`Dat.py` performs the following steps:
 
 1. Encrypts a local text file (your privacy data) and uploads it to IPFS using Pinata.
 2. Registers the uploaded file URL on the LazAI data registry (Mints a DAT or adds the file record).
@@ -25,7 +25,7 @@ venv\Scripts\Activate
 - Install dependencies (use the project's `requirements.txt` or the packages below):
 
 ```powershell
-pip install -r ..\requirements.txt
+pip install -r .\requirements.txt
 # or (if requirements.txt isn't present)
 pip install alith python-dotenv rsa eth-account openai
 ```
@@ -35,18 +35,15 @@ pip install alith python-dotenv rsa eth-account openai
 ```powershell
 $env:PRIVATE_KEY = "0x<your_wallet_private_key>"
 $env:IPFS_JWT = "<your_pinata_jwt>"
-# Optional: OPENAI/GROQ keys if you will run inference locally later
-$env:OPENAI_API_KEY = "sk-..."
 ```
 
 > Security: Keep your private key secret. Do not commit `.env` to version control. Prefer an ephemeral dev account for testing.
 
 ## How to run
 
-From the `Build_chill_w1` folder with the virtualenv activated:
 
 ```powershell
-python mint.py
+python Dat.py
 ```
 
 ### Expected output (example)
@@ -75,4 +72,5 @@ $env:PRIVATE_KEY = "0xabcdef0123456789..."
 ```
 
 - Pinata upload errors: verify `IPFS_JWT` is correct and has the necessary permissions.
+
 
